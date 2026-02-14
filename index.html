@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Nanna 🤍</title>
+
+<style>
+/* BACKGROUND IMAGE LAYER */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('Chandu.jpeg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.3;
+    z-index: -2;
+}
+
+/* PASSWORD SCREEN */
+#passwordOverlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #ffe6f2; display: flex; justify-content: center;
+    align-items: center; z-index: 10000;
+}
+.pass-box {
+    background: white; padding: 30px; border-radius: 20px;
+    text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%; max-width: 320px;
+}
+#passField { width: 100%; padding: 12px; margin: 20px 0; border: 2px solid #ff4da6; border-radius: 10px; text-align: center; font-family: 'Poppins', sans-serif; }
+
+/* BASE STYLES */
+body{ margin:0; font-family:'Poppins', sans-serif; background-color: #ffffff; overflow-x:hidden; color:#333; }
+.section{
+    padding:80px 20px; max-width:850px; margin:40px auto; text-align:center;
+    background: rgba(255, 255, 255, 0.65); backdrop-filter: blur(12px);
+    border-radius: 30px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+}
+h1, h2 { color:#ff4da6; margin-bottom:20px; }
+p { font-size:18px; line-height:1.8; margin:15px 0; }
+.highlight { color:#ff1a75; font-weight:bold; font-size:20px; }
+.divider { width:80px; height:4px; background:#ff4da6; margin:40px auto; border-radius:10px; }
+img { width:260px; max-width: 85%; border-radius:20px; margin: 20px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+/* BUTTONS */
+button { padding:15px 35px; font-size:18px; border:none; border-radius:40px; cursor:pointer; transition:0.3s; margin:10px; font-family: 'Poppins'; font-weight: 600; }
+#yesBtn { background:#ff4da6; color:white; }
+#noBtn { background:white; border:2px solid #ff4da6; color:#ff4da6; position:relative; }
+#specialBtn { background: #ff1a75; color: white; display: none; margin: 40px auto; }
+
+/* CONTAINERS */
+#mainWrapper, #promise, #reasonsPage { display: none; }
+
+/* REASONS PAGE STYLE */
+.reason-card { margin-bottom: 60px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 77, 166, 0.5); }
+.reason-card:last-child { border-bottom: none; }
+
+.heart{ position:fixed; bottom:-10px; font-size:20px; animation:float 6s linear infinite; color:#ff4da6; z-index: -1;}
+@keyframes float{ 0%{transform:translateY(0);} 100%{transform:translateY(-100vh);} }
+@keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="Song.mp3" type="audio/mpeg">
+</audio>
+
+<div id="passwordOverlay">
+    <div class="pass-box">
+        <h2>Permission Vundha??</h2>
+        <p>Aithe code word cheppu</p>
+        <input type="password" id="passField">
+        <button onclick="unlock()" style="background:#ff4da6; color:white; width:100%;">Door Theeyyu</button>
+        <p id="err" style="color:red; display:none; font-size:12px; margin-top:10px;">Thappu!!!!!</p>
+    </div>
+</div>
+
+<div id="mainWrapper">
+    <div class="section">
+        <h1>💌 Our Story – The One I Never Expected</h1>
+        <div class="divider"></div>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbTd4dHB3NDFkcnR0Y3pna3M0ZDE0aTVzcnV1Y3poc3dvNml2cGx1ciZlcD12MV9naWZzX3NlYXJjaCZjdD1n/348estdRI182SrCKsA/giphy.gif">
+        <p>Nanna,</p>
+        <p>Life was normal before you.</p>
+        <p>Wake up. Office. Work. Return. Sleep. Repeat.</p>
+        <p>But then <span class="highlight">you walked into my routine</span> and nothing felt ordinary anymore.</p>
+        <p>I still remember that day… sunlight touching you… trees casting shadows like they were protecting you.</p>
+        <p class="highlight">That was the beginning.</p>
+    </div>
+
+    <div class="section">
+        <h2>👀 The Silent Glances</h2>
+        <div class="divider"></div>
+        <img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXF3bm95bm95bm95bm95bm95bm95bm95bm95bm95JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3oriO0OEd9QIDdllqo/giphy.gif">
+        <p>You never noticed…</p>
+        <p>But there were days I looked at you quietly. Not in a strange way.</p>
+        <p>In a way where my heart felt calm just seeing you exist.</p>
+        <p class="highlight">You became the part of my day I waited for.</p>
+    </div>
+
+    <div class="section">
+        <h2>🌸 The Walks & Little Things</h2>
+        <div class="divider"></div>
+        <img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXF3bm95bm95bm95bm95bm95bm95bm95bm95bm95JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/26BRuo6sLetdllPAQ/giphy.gif">
+        <p>Those empty street walks during lunch… those chocolates in your drawer…</p>
+        <p>Dropping you at the bus stand and waiting till your bus came…</p>
+        <p class="highlight">I saw that as privilege.</p>
+    </div>
+
+    <div class="section">
+        <h2>💭 The Realization</h2>
+        <div class="divider"></div>
+<img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOTY1a3c4NjNlYXFkZXF2dXBiMmQ3dGNnM2FxZ2hva2d2MTM3eDkxMiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/6Ee25N9KcBPtSrJFVz/giphy.gif">
+        <p>I have known what it feels like when something long and heavy leaves your hands. I have known silence. I have known pain.</p>
+        <p>And still… after thinking deeply… I choose you.</p>
+        <p>Not because I need someone. But because <span class="highlight">my heart feels home with you.</span></p>
+    </div>
+
+    <div class="section">
+        <h2>👮 Your Dream For Me</h2>
+        <div class="divider"></div>
+        <img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXF3bm95bm95bm95bm95bm95bm95bm95bm95bm95JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/3orieVg3rN6Ck9F4nC/giphy.gif">
+        <p>You want to see me as a police officer. You say it with pride. And that belief pushes me every single day.</p>
+        <p class="highlight">One day when I wear that uniform… I want to see pride in your eyes first.</p>
+    </div>
+
+    <div class="section">
+        <h2>💍 The Question From My Heart</h2>
+        <div class="divider"></div>
+        <p>Nanna…</p>
+        <p class="highlight" style="font-size:24px;">Will you be mine forever? 🤍</p>
+        <button id="yesBtn">Yes 🤍</button>
+        <button id="noBtn">No</button>
+        <div id="message"></div>
+    </div>
+
+    <div class="section" id="promise">
+        <h2>🤍 A Lifetime Promise</h2>
+        <div class="divider"></div>
+        <img src="https://i.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJueXF3bm95bm95bm95bm95bm95bm95bm95bm95bm95JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/26FLdmIp6wJr91JAI/giphy.gif">
+        <p>I promise to respect you and protect your peace. I promise to grow with you and choose you every day.</p>
+        <p class="highlight">Thank you for choosing me Nanna 🤍</p>
+        <p style="font-size:30px;">Umma 😘</p>
+        <button id="specialBtn" onclick="showReasons()">What's so special about you? ✨</button>
+    </div>
+</div>
+
+<div id="reasonsPage">
+    <div class="section">
+        <h1>✨ 7 Things That Make You Special ✨</h1>
+        <div class="divider"></div>
+
+        <div class="reason-card">
+            <img src="Mirror.jpeg">
+            <h3>Her Mirror is Her Biggest Fan</h3>
+            <p>Most people confuse self-love with vanity, but you? You’ve mastered it as an art form. I love that you are unabashedly obsessed with the person staring back at you in the mirror. It’s not about being vain; it’s about knowing that you are a masterpiece and refusing to apologize for it. You walk into a room not asking for permission to exist, but expecting the world to catch up to your wavelength. You are your own biggest supporter, your own favorite company, and honestly? Watching you love yourself is the best lesson in confidence I’ve ever seen. Stay obsessed.</p>
+        </div>
+        <div class="reason-card">
+            <img src="Jhumka.jpeg">
+            <h3>The Glitch in Her Glamour</h3>
+            <p>Right when I think you’re this untouchable, high-fashion diva, your innocence peeks through the curtain. It’s the glitch in the matrix of your glamour. It’s there when you get excited over a stray puppy, or when you laugh at something genuinely silly without caring who hears. It’s the way your eyes widen when you see something magical, or the tiny, unguarded smile you have when you think no one is watching. This hidden softness is the secret that only the people closest to you get to see, and it makes my heart skip a beat every single time.</p>
+        </div>
+        <div class="reason-card">
+            <img src="Morning.jpeg">
+            <h3>A Masterclass in Natural Beauty</h3>
+            <p>There is a specific type of beauty that requires lights, angles, and filters. And then there is your beauty. I love that you wake up looking like you’ve already had a photoshoot. The messy hair, the sleepy eyes, the fresh face—it’s a look that billion-dollar brands try to replicate and fail. You are the definition of "effortless." You don't need the glamour to be gorgeous; the glamour needs you to look good. The sunrise has nothing on your morning face.</p>
+        </div>
+        <div class="reason-card">
+            <img src="Sun.jpeg">
+            <h3>Why Being Self-Centric is a Superpower</h3>
+            <p>Some might call it "self-centric," but I call it being the main character of your own life—as you should be. I love that you don't revolve your world around others; you expect others to appreciate the world you've built. You have a beautiful, stubborn gravity that pulls everything into your orbit. You know what you want, you know what you need, and you aren't afraid to put your peace first. It’s not selfishness; it’s self-preservation, and it’s one of the things I respect most about you. You are the sun, and I’m happy just basking in your light.</p>
+        </div>
+        <div class="reason-card">
+            <img src="Maggie.jpeg">
+            <h3>The Maggie Queen of the Kitchen</h3>
+            <p>Sure, you might not be a five-star chef whipping up French cuisine, and that’s perfectly fine—because you are the undisputed Queen of Maggie. You have taken the simplest, humblest comfort food and turned it into a spectrum of flavors. There’s a Maggie for every mood, every weather, every crisis. You know the secret spice mix, the perfect boiling time, the exact moment to add the veggies. It’s quirky, it’s specific, and it’s so incredibly you. Your domain isn't a kitchen; it's a Maggie laboratory, and I’ll always be your number one taste-tester.</p>
+        </div>
+        <div class="reason-card">
+            <img src="Ring pink.jpeg">
+            <h3>She Notices What the World Misses</h3>
+            <p>While the rest of us are rushing through life, you are pausing to read the fine print. I love your attention to the tiniest details. You notice the new poster on the wall, the slight change in someone’s mood, the one mismatched sock in my laundry. You remember the small things I said months ago. This isn't just observation; it’s a form of deep care. It means you are present in a way that most people forget how to be. You see the world in high definition, and because of that, you make everyone around you feel seen, too.</p>
+        </div>
+        <div class="reason-card">
+            <img src="Beach.jpeg">
+            <h3>7. Simply Being You</h3>
+            <p>There is nobody else in the world like you, Nanna. You are my home.<br>ನಿನ್ನನ್ನು ಕಂಡ ಕಣ್ಣು..
+ಬೇರೇನು ನೋಡದಿನ್ನು 🤌
+
+ನಿನ್ನನ್ನು ಕಂಡ ಕಣ್ಣು.....
+ಬೇರೇನು ನೋಡದಿನ್ನು🫣
+
+ನಿನಗಾಗಿಯೆ ಬಾಳುವೆ ಇನ್ನು ನಾನು.......❤️
+
+ಚಿನ್ನದ ಮಲ್ಲಿಗೆ ಹೂವೆ
+ಬಿಡು ನೀ ಬಿಂಕವ ಚೆಲುವೆ........💗</br></p>
+        </div>
+
+        
+    </div>
+</div>
+
+<script>
+let hoverCount = 0;
+
+function unlock() {
+    let p = document.getElementById("passField").value;
+    if(p.toLowerCase() === "nanna") {
+        document.getElementById("passwordOverlay").style.display = "none";
+        document.getElementById("mainWrapper").style.display = "block";
+        document.getElementById("bgMusic").play().catch(e => console.log("Music blocked"));
+        setInterval(createHeart, 800);
+    } else { document.getElementById("err").style.display = "block"; }
+}
+
+const noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", () => {
+    hoverCount++;
+    if (hoverCount >= 3) { noBtn.style.display = "none"; }
+    else {
+        noBtn.style.position="fixed";
+        noBtn.style.left=Math.random()*80+"vw";
+        noBtn.style.top=Math.random()*80+"vh";
+    }
+});
+
+document.getElementById("yesBtn").addEventListener("click", () => {
+    document.getElementById("message").innerHTML = "Thank you Nanna 🤍 Umma!";
+    noBtn.style.display = "none";
+    document.getElementById("promise").style.display = "block";
+    document.getElementById("specialBtn").style.display = "block";
+    window.scrollTo({top: document.body.scrollHeight, behavior: "smooth"});
+});
+
+function showReasons() {
+    document.getElementById("mainWrapper").style.display = "none";
+    document.getElementById("reasonsPage").style.display = "block";
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function createHeart(){
+    let heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="🤍";
+    heart.style.left=Math.random()*100+"%";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(), 6000);
+}
+</script>
+</body>
+</html>
